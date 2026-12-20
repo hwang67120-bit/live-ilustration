@@ -1,0 +1,37 @@
+# Local environments and downloaded dependencies
+.venv*/
+venv/
+external/
+live/model/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+# Local drafts, including the spaced extension
+*.[hH][aA][nN]
+*. [hH][aA][nN]
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.env*
+*.pem
+*.key
+# Inputs and generated output
+out/
+outputs/
+runs/
+*.log
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.npz
+*.npy
+request.json
+outcome.json
