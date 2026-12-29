@@ -76,4 +76,3 @@ def predict_see_through_masks(
 
 
     return part_masks
-

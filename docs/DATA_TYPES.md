@@ -46,3 +46,16 @@ part_masks는 (19, H, W) bool이다. 아래는 [외부 소스의 VALID_BODY_PART
 | 4 | eyewear 안경류 | 11 | topwear 상의 | 18 | objects 소품 |
 | 5 | ears 귀 | 12 | handwear 손 착용물 | | |
 | 6 | earwear 귀 장식 | 13 | bottomwear 하의 | | |
+
+## 파츠 검사와 가중치
+
+| 함수 | 입력 | 반환과 경계 조건 |
+|---|---|---|
+| visualize_part_masks | RGB 이미지, 19채널, 같은 순서의 이름 19개, 출력 폴더 | 저장된 PNG 경로 목록 |
+| get_part_box | 2차원 bool | 오른쪽·아래 끝을 제외한 Box. 빈 마스크는 None |
+| get_part_component_areas | 2차원 bool | 8방향 연결 영역의 픽셀 수 목록. 배경 제외. 전체 False는 빈 목록 |
+| is_valid_part_connectivity | 마스크, 최소·최대 개수, 최소 픽셀 수 | bool. 현재 min_overlap_ratio, max_overlap_ratio는 이름과 달리 정수 개수 |
+| build_person_mask | V2 순서 (19, H, W) bool | (H, W) bool. 채널 0~17의 합집합 |
+| build_hair_weights | (H, W) bool 머리카락 마스크, 유효한 얼굴 Box | (H, W) float32 가중치. 0~1, 영역 밖은 0 |
+
+CPU의 BodyRegionRequest.mask는 uint8이고 build_person_mask의 결과는 bool이다. 마스크를 넘기기 전에 호출 대상의 자료형과 좌표계를 확인한다.

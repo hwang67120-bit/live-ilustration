@@ -32,6 +32,28 @@ print(part_masks.dtype, part_masks.sum(axis=(1, 2)))
 
 모델은 한 번 로딩해 여러 이미지에 재사용한다. device를 생략하면 CUDA가 가능할 때 CUDA를 선택한다. 모델 내부에서 크기 조정과 정규화를 처리한다. inference(image)[0]은 첫 이미지의 전체 채널이다. 양수인 위치를 참으로 바꾸고 CPU의 NumPy 배열로 반환한다.
 
+### 파츠 추론 결과를 직접 확인하는 순서
+
+위 예제에 이어서 SAM 환경에서 한 사람의 이미지로 실행한다. 아래는 개별 함수를 조합하는 수동 검증 예제다.
+
+~~~python
+import numpy as np
+from live.live_pipeline.mask_builder import build_person_mask, build_hair_weights
+from live.live_pipeline.part_validator import get_part_box
+
+person_mask = build_person_mask(part_masks)
+hair_mask = part_masks[0]
+face_box = get_part_box(part_masks[2])
+if face_box is None:
+    raise ValueError("얼굴 마스크가 비어 있습니다")
+hair_weights = build_hair_weights(hair_mask=hair_mask, face_box=face_box)
+assert person_mask.shape == hair_weights.shape == image.shape[:2]
+assert hair_weights.dtype == np.float32
+assert not np.any(hair_weights[~hair_mask])
+~~~
+
+파츠별 확인에는 [V2 순서](DATA_TYPES.md)의 이름을 사용한다. 두 사람이 있는 입력에서는 이 합집합만으로 각 파츠의 주인을 구별할 수 없다. [개발 이력](DEVELOPMENT_LOG.md)에서 실제 시험 범위를 확인한다.
+
 ## 3. 기존 영상 작업
 
 [진입점](../live/live_pipeline/pipeline.py)은 genai_lab에서 모델 경로와 실행 환경을 받아 request.json을 만든다. 순서대로 워커를 실행한다.

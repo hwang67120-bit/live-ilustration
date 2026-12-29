@@ -19,6 +19,9 @@
 | [body_region.py](../live/live_pipeline/body_region.py) | build_body_region | 마스크 포함률과 대체 마스크 → test_body_region |
 | [place_person.py](../live/live_pipeline/place_person.py) | place_person_mask, place_person_part_mask | 부분 마스크를 전체 프레임에 배치 → test_connections |
 | [see_through_sam.py](../live/live_pipeline/see_through_sam.py) | load_see_through_sam, preprocess_see_through_image, predict_see_through_masks | 이미지 검증과 외부 SemanticSam → 19개 마스크 |
+| [visualize_parts.py](../live/live_pipeline/visualize_parts.py) | visualize_part_mask, visualize_part_masks | 원본에 색상 합성, 채널별 PNG 저장 |
+| [part_validator.py](../live/live_pipeline/part_validator.py) | count_part_pixels, find_missing_parts, find_small_parts, get_part_box, is_valid_part_position, get_part_component_areas, is_valid_part_connectivity | 픽셀 수·누락·면적·위치·연결성 판정 |
+| [mask_builder.py](../live/live_pipeline/mask_builder.py) | build_person_mask, build_hair_weights, build_breath_weights | 단일 인물 마스크와 머리카락 가중치 생성. 호흡 함수는 작성 중 |
 | [constants.py](../live/live_pipeline/constants.py) | CLOSED_EYES, FPS, BASE_SECONDS | 기존 영상 단계 선택과 움직임 설정 |
 | [pipeline.py](../live/live_pipeline/pipeline.py) | run_live_illustration, build_request | genai_lab에서 환경을 받아 worker 실행 |
 | [worker.py](../live/live_pipeline/worker.py) | main | 단계 이름으로 prepare, eyes, render 모듈 호출 |
@@ -39,6 +42,8 @@
 | [run_cpu_check.py](../live/test/run_cpu_check.py) | 정상·경계 초과·불량 후보를 출력하는 수동 점검 도구 |
 
 ## 호출 관계 찾기
+
+개발 순서는 [개발 기록](DEVELOPMENT_LOG.md), 증상별 진단과 재검증은 [문제 목록](troubleshooting/README.md)에서 찾는다.
 
 IDE에서 함수 이름의 정의로 이동한 뒤 사용처를 검색한다. PowerShell에서는 다음 명령으로 호출부와 테스트를 함께 찾는다.
 
